@@ -24,7 +24,7 @@ jobs:
           java-version: "25"
 
       - name: setup Gradle
-        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       # 違反があればここで落とす。直し方は ./gradlew ktlintFormat
       - name: ktlintCheck
@@ -44,7 +44,7 @@ jobs:
           java-version: "25"
 
       - name: setup Gradle
-        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: detektCheck
         run: ./gradlew detektCheck
@@ -63,7 +63,7 @@ jobs:
           java-version: "25"
 
       - name: setup Gradle
-        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       # build ではなく test にしているのは、build に付いてくる ktlintCheck が
       # ktlint ジョブと重複し、application プラグインの distZip / distTar も
@@ -85,7 +85,7 @@ jobs:
           java-version: "25"
 
       - name: setup Gradle
-        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: Wasm バンドルのビルド
         run: ./gradlew :frontend:wasmJsBrowserDistribution
@@ -117,7 +117,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: setup Gradle
-        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       # JCA と StAX が native-image 上で動くかは JVM のテストでは分からないので、
       # テストごと native バイナリにして実行する。
@@ -144,7 +144,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Gradle のセットアップ
-        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: native-image ビルド
         run: ./gradlew :backend:nativeCompile
