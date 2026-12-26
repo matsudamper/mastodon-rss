@@ -37,7 +37,6 @@
       "description": "指定した Gradle 依存を自動マージする",
       "matchManagers": ["gradle"],
       "matchPackageNames": [
-        "/^com\\.android\\.kotlin\\.multiplatform\\.library(?::|$)/",
         "/^io\\.coil-kt\\.coil3:/",
         "/^io\\.ktor:/",
         "/^org\\.graalvm\\.buildtools(?:\\.native|:)/",
@@ -51,6 +50,24 @@
       "description": "Gradle Wrapper の更新を自動マージする",
       "matchManagers": ["gradle-wrapper"],
       "automerge": true
+    },
+    {
+      "description": "AGP は IntelliJ IDEA の対応バージョンに合わせて更新する",
+      "matchManagers": [
+        "gradle"
+      ],
+      "matchPackageNames": [
+        "androidGradlePlugin",
+        "com.android.application",
+        "com.android.library",
+        "com.android.kotlin.multiplatform.library",
+        "com.android.application:com.android.application.gradle.plugin",
+        "com.android.library:com.android.library.gradle.plugin",
+        "com.android.kotlin.multiplatform.library:com.android.kotlin.multiplatform.library.gradle.plugin",
+        "com.android.tools.build:gradle",
+        "com.android.tools.build:gradle-api"
+      ],
+      "enabled": false
     }
   ]
 }
