@@ -8,7 +8,7 @@ export PATH="${ANDROID_HOME}/cmdline-tools/latest/bin:${ANDROID_HOME}/platform-t
 CMDLINE_TOOLS_ZIP_URL="https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip"
 SDK_PACKAGES=(
   "platform-tools"
-  "platforms;android-37.0"
+  "platforms;android-37.2"
   "build-tools;36.0.0"
 )
 
